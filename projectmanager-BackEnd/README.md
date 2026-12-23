@@ -49,6 +49,13 @@ The application aims to be simple but with well-defined authorization rules.
 ## SCHEMAS
 
 ```mermaid
+erDiagram
+    USER ||--o{ PROJECT_MEMBERS : "participates in"
+    PROJECT ||--o{ PROJECT_MEMBERS : has
+    PROJECT ||--o{ TASK : has
+    USER ||--o{ TASK_MEMBERS : "assigned to"
+    TASK ||--o{ TASK_MEMBERS : has
+
     USER {
         Int id
         String email
@@ -102,15 +109,10 @@ The application aims to be simple but with well-defined authorization rules.
 
 ### Environment Variables
 
-Create a `.env` file in the project root:
+Copy the example file. Its default values already work for local use:
 
-```env
-DATABASE_URL="postgresql://gabriel:YOUR_PASSWORD@postgres:5432/nestdb?schema=public"
-JWT_SECRET="your-secret"
-
-POSTGRES_USER="gabriel"
-POSTGRES_PASSWORD="YOUR_PASSWORD"
-POSTGRES_DB="nestdb"
+```bash
+cp .env-example .env
 ```
 
 ### Start the application
@@ -121,7 +123,7 @@ Build the image and start the API and PostgreSQL containers:
 docker compose up --build
 ```
 
-The API will be available at:
+The migrations run automatically. The API will be available at:
 
 ```text
 http://localhost:3333
@@ -133,20 +135,21 @@ To stop the containers:
 docker compose down
 ```
 
-### Database setup
+## Running without Docker
 
-Run the Prisma migrations:
+You need Node.js 22 and a PostgreSQL database. In `.env`, change the host in `DATABASE_URL` from `postgres` to `localhost`, then run:
 
 ```bash
+npm install
 npx prisma generate
-```
-
-### Start the application:
-```start
-npx prisma migrate dev
+npx prisma migrate deploy
 npm run start:dev
 ```
 
-### insomnia setup
-Import the Insomnia file here. 
-[![Run in Insomnia](https://github.com/user-attachments/assets/56736d74-ca2b-460c-b08e-091d0e9bf159)](https://github.com/gabrielbarros23/Project-Manager/blob/main/insomnia/ProjectManager)
+In this mode the API runs at http://localhost:3000. To use the front-end with it, set `API_PROXY_TARGET=http://localhost:3000` in the front-end `.env`.
+
+## Insomnia setup
+
+Import [this file](./insomnia/ProjectManager) into Insomnia.
+
+[![Run in Insomnia](https://github.com/user-attachments/assets/56736d74-ca2b-460c-b08e-091d0e9bf159)](./insomnia/ProjectManager)
