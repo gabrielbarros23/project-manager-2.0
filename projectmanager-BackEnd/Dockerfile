@@ -5,9 +5,10 @@ RUN npm ci
 
 FROM deps AS build
 COPY prisma ./prisma
-COPY prisma.config.ts ./prisma.config.ts
-RUN npx prisma generate
-COPY tsconfig*.json nest-cli.json ./
+COPY prisma.config.ts tsconfig*.json nest-cli.json ./
+# o generate le o tsconfig para escolher a extensao dos imports: sem ele, a API nao inicia
+# ele nao acessa o banco, mas o prisma.config.ts exige a DATABASE_URL
+RUN DATABASE_URL="postgresql://build:build@localhost:5432/build" npx prisma generate
 COPY src ./src
 RUN npm run build
 
