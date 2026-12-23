@@ -2,7 +2,6 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, Request, BadRequestE
 import { ProjectService } from './project.service';
 import { AddUserToProjectDto, CreateProjectDto, ModifyUserToProjectDto as ModifyUserRoleDto, RemoveMemberDto, UpdateProjectDto } from './dto/create-project.dto';
 import { ProjectRole } from 'src/generated/prisma/enums';
-import { Public } from 'src/decorators/public.decorator';
 import { SearchProjectDto } from './dto/search-project.dto';
 
 @Controller('project')
@@ -27,7 +26,6 @@ export class ProjectController {
   //remove Member
   @Delete("/removeMember")
   async removeMember(@Request() request, @Body() removeMemberDto:RemoveMemberDto) {
-    console.log("alo")
     const userId = request.user.sub
     const havePermission = await this.projectService.isOwnerOrAdminOfTheProject(userId,removeMemberDto.projectId)
 
@@ -74,14 +72,6 @@ export class ProjectController {
     }
 
     return await this.projectService.modifyUserRoleToProject(body);
-  }
-
-
-
-  @Public()
-  @Get("getAll")
-  async findAll() {
-    return await this.projectService.findAll();
   }
 
   @Get()

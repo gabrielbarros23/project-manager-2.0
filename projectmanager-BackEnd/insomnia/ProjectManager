@@ -31,7 +31,7 @@ collection:
             {
             	"name":"ultimo teste",
             "email":"oi@teste.com",
-            	"password":"23112004Gb@"
+            	"password":"SuaSenha@123"
             }
         headers:
           - name: Content-Type
@@ -130,8 +130,8 @@ collection:
           mimeType: application/json
           text: |-
             {
-            	"email":"atualizei@teste.com",
-            	"password":"23112004Gb@"
+            	"email":"oi@teste.com",
+            	"password":"SuaSenha@123"
             }
         headers:
           - name: Content-Type
@@ -230,24 +230,6 @@ collection:
         headers:
           - name: Content-Type
             value: application/json
-        settings:
-          renderRequestBody: true
-          encodeUrl: true
-          followRedirects: global
-          cookies:
-            send: true
-            store: true
-          rebuildPath: true
-      - url: "{{ _.API }}/project/getAll"
-        name: get all projects
-        meta:
-          id: req_17cd3012d5ba4b7aaf126f5dcc9aa42a
-          created: 1787095864847
-          modified: 1787425990642
-          isPrivate: false
-          description: ""
-          sortKey: -1787095864847
-        method: GET
         settings:
           renderRequestBody: true
           encodeUrl: true
@@ -563,15 +545,6 @@ cookieJar:
     id: jar_0cb6c8cdb18adcd2f35d7f6bb8134ee89c457f2c
     created: 1786836038489
     modified: 1787535036659
-  cookies:
-    - id: 1328ef44-f1fd-4e11-8932-7f49b3d4e006
-      key: access_token
-      value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsImVtYWlsIjoiYXR1YWxpemVpQHRlc3RlLmNvbSIsImlhdCI6MTc4NzUzNTAzNiwiZXhwIjoxNzg3NTM1MzM2fQ.8SnFbHl3qZnJFKZX-5UEKolp3DJ2fBhKlTISpdh4Sz0
-      domain: localhost
-      path: /
-      secure: false
-      httpOnly: true
-      hostOnly: true
 environments:
   name: Base Environment
   meta:
@@ -580,5 +553,5 @@ environments:
     modified: 1786836083398
     isPrivate: false
   data:
-    API: localhost:3000
+    API: localhost:3333
     "": ""

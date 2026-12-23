@@ -103,13 +103,6 @@ export class ProjectService {
 
   }
 
-  async findAll() {
-    return await this.prisma.project.findMany({
-      where: {},
-      include:{members:true,tasks:true}
-    })
-  }
-
   async search(userId:number,searchParams:SearchProjectDto){
     return await this.prisma.project.findMany({
       where:{
